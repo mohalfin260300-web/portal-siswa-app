@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pak-brewok-siswa-standalone-v4-6-3';
+const CACHE_NAME = 'pak-brewok-siswa-standalone-v4-6-5';
 const ASSETS = [
   './',
   './index.html',
