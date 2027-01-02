@@ -147,7 +147,7 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-white/20 space-y-5">
       <div class="text-center space-y-2">
         <div class="w-24 h-24 rounded-2xl mx-auto overflow-hidden shadow-lg border-2 border-amber-400 bg-[#e6f4f5] float-slow">
-          <img src="./icon-siswa-192.png" alt="Logo Portal Siswa" class="w-full h-full object-cover" />
+          <img src="./icon-siswa-192.png?v=4.8.3" alt="Logo Portal Siswa" class="w-full h-full object-cover" />
         </div>
         <div>
           <span class="inline-block px-3 py-0.5 rounded-full bg-teal-50 text-teal-800 text-[11px] font-bold border border-teal-200">Terintegrasi Pak Brewok Teacher Apps</span>
@@ -196,8 +196,7 @@
     <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
       <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <img src="./icon-siswa-192.png" alt="Portal Siswa" class="w-10 h-10 rounded-xl border border-amber-400 shadow shrink-0 object-cover bg-[#e6f4f5]" />
-          <div class="hidden" id="headerAvatar">A</div>
+          <div class="w-10 h-10 rounded-xl hero-grad text-amber-300 flex items-center justify-center font-black text-base shadow shrink-0" id="headerAvatar">A</div>
           <div class="min-w-0">
             <h2 id="headerStudentName" class="font-extrabold text-slate-900 text-sm sm:text-base leading-tight truncate">Nama Siswa</h2>
             <p id="headerStudentMeta" class="text-[11px] text-slate-500 truncate">Kelas III-A · NISN</p>
@@ -209,7 +208,7 @@
           <button type="button" data-ptab="beranda" class="nav-pill active px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 transition">Beranda</button>
           <button type="button" data-ptab="pengumuman" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 transition">Pengumuman</button>
           <button type="button" data-ptab="game" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 transition">Arena Belajar</button>
-          <button type="button" data-ptab="nilai" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 transition">Nilai & Tahfidz</button>
+          <button type="button" data-ptab="nilai" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 transition">Perkembangan Nilai</button>
           <button type="button" data-ptab="tabungan" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 transition">Tabungan & Kas</button>
           <button type="button" data-ptab="jadwal" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 transition">Absensi & Izin</button>
         </nav>
@@ -1227,7 +1226,6 @@
         const badges = [];
         if (att.A === 0) badges.push({ icon: 'calendar-check-2', label: 'Rajin Hadir', cls: 'bg-emerald-100 text-emerald-800 border-emerald-200' });
         if (sav.saldo >= 20000) badges.push({ icon: 'piggy-bank', label: 'Penabung Hebat', cls: 'bg-amber-100 text-amber-800 border-amber-200' });
-        if (tahfidzVals.length && Number(avgTahfidz) >= 85) badges.push({ icon: 'book-open', label: 'Bintang Tahfidz', cls: 'bg-teal-100 text-teal-800 border-teal-200' });
         if (playedSet.length > 0) badges.push({ icon: 'trophy', label: `${playedSet.length} Latihan Selesai`, cls: 'bg-indigo-100 text-indigo-800 border-indigo-200' });
 
         // Today schedule & piket
@@ -1264,16 +1262,11 @@
             ` : ''}
           </div>
 
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button type="button" data-go-tab="nilai" class="text-left bg-white rounded-2xl p-4 border border-slate-200 shadow-sm hover:border-teal-400 transition">
-              <p class="text-[11px] font-bold text-slate-500">Rata-rata Umum</p>
+              <p class="text-[11px] font-bold text-slate-500">Rata-rata Nilai</p>
               <p class="text-2xl font-black text-slate-900 mt-1">${avgUmum}</p>
               <p class="text-[11px] text-teal-700 font-semibold mt-0.5">${umumSubs.length} mata pelajaran</p>
-            </button>
-            <button type="button" data-go-tab="nilai" class="text-left bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm hover:border-emerald-400 transition">
-              <p class="text-[11px] font-bold text-emerald-700">Nilai Tahfidz</p>
-              <p class="text-2xl font-black text-emerald-800 mt-1">${avgTahfidz}</p>
-              <p class="text-[11px] text-emerald-600 font-semibold mt-0.5">Terpisah dari umum</p>
             </button>
             <button type="button" data-go-tab="tabungan" class="text-left bg-white rounded-2xl p-4 border border-amber-200 shadow-sm hover:border-amber-400 transition">
               <p class="text-[11px] font-bold text-amber-700">Saldo Tabungan</p>
@@ -1314,33 +1307,79 @@
             </div>
           ` : ''}
 
+          <!-- JADWAL PELAJARAN & JADWAL PIKET (TERPISAH DI HALAMAN AWAL) -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 shadow-sm">
-              <h3 class="font-extrabold text-slate-900 text-sm flex items-center gap-2">
-                <i data-lucide="calendar-clock" class="w-4 h-4 text-teal-700"></i> Jadwal & Piket (${todayDay})
-              </h3>
-              <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-100">
-                <p class="text-[11px] font-bold text-teal-800 uppercase">Pelajaran Hari Ini</p>
-                <p class="text-xs font-semibold text-slate-800 mt-1">${schedToday ? esc(schedToday.mapel) : 'Hari libur / tidak ada jadwal kelas.'}</p>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-extrabold text-slate-900 text-sm flex items-center gap-2">
+                  <i data-lucide="book-marked" class="w-4 h-4 text-teal-700"></i> Jadwal Pelajaran
+                </h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold">Hari ini: ${esc(todayDay)}</span>
               </div>
-              <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200">
-                <p class="text-[11px] font-bold text-amber-900 uppercase">Jadwal Piket ${esc(s.panggilan || s.nama)}</p>
-                <p class="text-xs font-bold text-amber-800 mt-1">${myPiketDays.length ? 'Hari: ' + myPiketDays.join(', ') : 'Belum terjadwal di piket kelas.'}</p>
+              <div class="space-y-2">
+                ${((teacherData.admin && teacherData.admin.schedule) || []).length ? ((teacherData.admin && teacherData.admin.schedule) || []).map(scRow => {
+                  const isToday = scRow.hari === todayDay;
+                  return `
+                    <div class="p-3 rounded-xl border ${isToday ? 'border-teal-500 bg-teal-50/70' : 'border-slate-100 bg-slate-50'}">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-extrabold text-xs ${isToday ? 'text-teal-900' : 'text-slate-800'}">${esc(scRow.hari)}</span>
+                        ${isToday ? '<span class="px-2 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-bold">Hari Ini</span>' : ''}
+                      </div>
+                      <p class="text-xs text-slate-600 mt-1 leading-relaxed">${esc(scRow.mapel || '-')}</p>
+                    </div>
+                  `;
+                }).join('') : '<p class="text-xs text-slate-400 text-center py-4">Jadwal pelajaran belum diisi Wali Kelas.</p>'}
               </div>
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 shadow-sm">
-              <h3 class="font-extrabold text-slate-900 text-sm flex items-center gap-2">
-                <i data-lucide="message-square-heart" class="w-4 h-4 text-rose-500"></i> Pesan & Apresiasi Wali Kelas
-              </h3>
-              ${noteWali ? `<div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100 text-xs text-indigo-950 font-medium leading-relaxed">"${esc(noteWali)}"</div>` : '<p class="text-xs text-slate-400">Belum ada catatan wali kelas semester ini.</p>'}
-              ${myApresiasi.map(ap => `
-                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs">
-                  <span class="font-extrabold text-emerald-800">★ Apresiasi (${esc(ap.tanggal)}):</span>
-                  <p class="text-emerald-900 mt-0.5">${esc(ap.kronologi)}</p>
-                </div>
-              `).join('')}
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-extrabold text-slate-900 text-sm flex items-center gap-2">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i> Jadwal Piket Kelas
+                </h3>
+                ${myPiketDays.length ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">Piketmu: ${esc(myPiketDays.join(', '))}</span>` : ''}
+              </div>
+              <div class="space-y-2">
+                ${((teacherData.admin && teacherData.admin.piket) || []).length ? ((teacherData.admin && teacherData.admin.piket) || []).map(pk => {
+                  const isToday = pk.hari === todayDay;
+                  const isMyPiket = (pk.members || []).includes(s.id);
+                  const resolvedNames = Array.isArray(pk.memberNames) && pk.memberNames.length
+                    ? pk.memberNames
+                    : (pk.members || []).map(id => {
+                        const found = (teacherData.students || []).find(st => st.id === id);
+                        return found ? (found.panggilan || found.nama) : null;
+                      }).filter(Boolean);
+                  const displayMembers = resolvedNames.length
+                    ? resolvedNames.join(', ')
+                    : (isMyPiket ? `${s.panggilan || s.nama} (dan regu piket hari ${pk.hari})` : ((pk.members || []).length ? `${pk.members.length} siswa bertugas` : 'Belum ada anggota piket'));
+                  return `
+                    <div class="p-3 rounded-xl border ${isMyPiket ? 'border-amber-400 bg-amber-50/80' : (isToday ? 'border-teal-400 bg-teal-50/50' : 'border-slate-100 bg-slate-50')}">
+                      <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="font-extrabold text-xs ${isMyPiket ? 'text-amber-950' : (isToday ? 'text-teal-900' : 'text-slate-800')}">${esc(pk.hari)}</span>
+                        <div class="flex items-center gap-1">
+                          ${isToday ? '<span class="px-2 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-bold">Hari Ini</span>' : ''}
+                          ${isMyPiket ? '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">★ Piketmu!</span>' : ''}
+                        </div>
+                      </div>
+                      <p class="text-xs text-slate-700 mt-1 leading-relaxed">${esc(displayMembers)}</p>
+                    </div>
+                  `;
+                }).join('') : '<p class="text-xs text-slate-400 text-center py-4">Jadwal piket belum diatur Wali Kelas.</p>'}
+              </div>
             </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 shadow-sm">
+            <h3 class="font-extrabold text-slate-900 text-sm flex items-center gap-2">
+              <i data-lucide="message-square-heart" class="w-4 h-4 text-rose-500"></i> Pesan & Apresiasi Wali Kelas
+            </h3>
+            ${noteWali ? `<div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100 text-xs text-indigo-950 font-medium leading-relaxed">"${esc(noteWali)}"</div>` : '<p class="text-xs text-slate-400">Belum ada catatan wali kelas semester ini.</p>'}
+            ${myApresiasi.map(ap => `
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs">
+                <span class="font-extrabold text-emerald-800">★ Apresiasi (${esc(ap.tanggal)}):</span>
+                <p class="text-emerald-900 mt-0.5">${esc(ap.kronologi)}</p>
+              </div>
+            `).join('')}
           </div>
         `;
 
@@ -1529,71 +1568,81 @@
 
       function renderNilaiTahfidz() {
         const s = currentStudent;
-        const umumSubs = (teacherData.raport.subjects || []).filter(m => !m.isTahfidz);
-        const tahfidzSubs = (teacherData.raport.subjects || []).filter(m => m.isTahfidz);
-        const list = activeNilaiSub === 'tahfidz' ? tahfidzSubs : umumSubs;
+        const list = (teacherData.raport.subjects || []).filter(m => !m.isTahfidz);
         const kokuOn = Boolean(teacherData.raport.kokurikulerEnabled);
         const koku = (teacherData.raport.kokurikuler && teacherData.raport.kokurikuler[s.id]) || null;
         const eks = (teacherData.raport.neks && teacherData.raport.neks[s.id]) || [];
 
+        const rows = list.map((m, idx) => {
+          const det = calcScoreDetail(m.id, s.id);
+          const kktp = Number(m.kktp) || 75;
+          return { no: idx + 1, m, det, kktp };
+        });
+
+        const avgCol = (getter) => {
+          const vals = rows.map(r => getter(r.det)).filter(v => v !== null && !isNaN(Number(v)));
+          if (!vals.length) return '-';
+          return (vals.reduce((a, b) => a + Number(b), 0) / vals.length).toFixed(1);
+        };
+
         document.getElementById('ptab-nilai').innerHTML = `
-          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-lg font-black text-slate-900">Perkembangan Nilai & Tahfidz</h2>
-                <p class="text-xs text-slate-500">Hanya menampilkan data milik <strong>${esc(s.nama)}</strong> (Semester ${esc(teacherData.school.semester || '-')})</p>
+                <h2 class="text-lg font-black text-slate-900">Perkembangan Nilai</h2>
+                <p class="text-xs text-slate-500">Data milik <strong>${esc(s.nama)}</strong> · Semester ${esc(teacherData.school.semester || '-')}</p>
               </div>
-              <div class="flex gap-1.5 bg-slate-100 p-1 rounded-xl">
-                <button type="button" data-nsub="umum" class="px-3.5 py-1.5 rounded-lg text-xs font-bold ${activeNilaiSub === 'umum' ? 'bg-teal-700 text-white' : 'text-slate-600'}">Mapel Umum (${umumSubs.length})</button>
-                <button type="button" data-nsub="tahfidz" class="px-3.5 py-1.5 rounded-lg text-xs font-bold ${activeNilaiSub === 'tahfidz' ? 'bg-emerald-700 text-white' : 'text-slate-600'}">Tahfidz (${tahfidzSubs.length})</button>
-              </div>
+              <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-[11px] font-bold">${list.length} Mata Pelajaran</span>
             </div>
 
-            <div class="space-y-3">
-              ${list.length ? list.map(m => {
-                const det = calcScoreDetail(m.id, s.id);
-                const score = det.finalScore;
-                const kktp = Number(m.kktp) || 75;
-                const pct = score !== null ? Math.min(100, Math.max(0, score)) : 0;
-                const desc = buildFormatifText(m, s);
-                const isGood = score !== null && score >= kktp;
-                return `
-                  <div class="p-4 rounded-2xl border ${m.isTahfidz ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/50'} space-y-2.5">
-                    <div class="flex items-center justify-between gap-3">
-                      <div>
-                        <h3 class="font-extrabold text-sm text-slate-900">${esc(m.nama)}</h3>
-                        <p class="text-[11px] text-slate-500">KKTP: ${kktp} ${det.naHarianGabungan !== null ? `· Rata-rata Harian + Game: <strong class="text-teal-700">${det.naHarianGabungan}</strong>` : ''}</p>
-                      </div>
-                      <div class="text-right">
-                        <span class="block text-[9.5px] font-bold uppercase text-slate-400">Nilai Akhir</span>
-                        <span class="inline-block px-3 py-1 rounded-xl font-black text-base ${score === null ? 'bg-slate-200 text-slate-600' : isGood ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${score !== null ? score : '-'}</span>
-                      </div>
-                    </div>
-                    <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-                      <div class="h-full rounded-full ${m.isTahfidz ? 'bg-emerald-600' : 'bg-teal-600'}" style="width:${pct}%"></div>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
-                      <div class="p-2 rounded-xl bg-white border border-slate-200 text-center">
-                        <div class="text-[10px] font-bold text-slate-500">Nilai Harian</div>
-                        <div class="text-sm font-black text-slate-800 mt-0.5">${det.naHarianBiasa !== null ? det.naHarianBiasa : '-'}</div>
-                      </div>
-                      <div class="p-2 rounded-xl bg-indigo-50/70 border border-indigo-200 text-center">
-                        <div class="text-[10px] font-bold text-indigo-700">Harian Game</div>
-                        <div class="text-sm font-black text-indigo-900 mt-0.5">${det.naHarianGame !== null ? det.naHarianGame : '-'}</div>
-                      </div>
-                      <div class="p-2 rounded-xl bg-amber-50/70 border border-amber-200 text-center">
-                        <div class="text-[10px] font-bold text-amber-700">Nilai STS</div>
-                        <div class="text-sm font-black text-amber-900 mt-0.5">${det.naSts !== null ? det.naSts : '-'}</div>
-                      </div>
-                      <div class="p-2 rounded-xl bg-teal-50/70 border border-teal-200 text-center">
-                        <div class="text-[10px] font-bold text-teal-700">Nilai SAS</div>
-                        <div class="text-sm font-black text-teal-900 mt-0.5">${det.naSas !== null ? det.naSas : '-'}</div>
-                      </div>
-                    </div>
-                    ${desc ? `<p class="text-xs text-slate-700 leading-relaxed pt-1">${esc(desc)}</p>` : ''}
-                  </div>
-                `;
-              }).join('') : '<p class="text-xs text-slate-400 text-center py-6">Belum ada mata pelajaran pada kategori ini.</p>'}
+            <div class="overflow-x-auto custom-scroll rounded-2xl border border-slate-200">
+              <table class="w-full text-left border-collapse min-w-[540px]">
+                <thead>
+                  <tr class="bg-[#0f4c5c] text-white text-[11px] font-extrabold uppercase tracking-wide">
+                    <th class="py-3 px-3 text-center w-10">No</th>
+                    <th class="py-3 px-3">Mata Pelajaran</th>
+                    <th class="py-3 px-2.5 text-center">Harian</th>
+                    <th class="py-3 px-2.5 text-center">Harian Game</th>
+                    <th class="py-3 px-2.5 text-center">STS</th>
+                    <th class="py-3 px-2.5 text-center">SAS</th>
+                    <th class="py-3 px-3 text-center">Nilai Akhir</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-xs">
+                  ${rows.length ? rows.map(r => {
+                    const sc = r.det.finalScore;
+                    const isGood = sc !== null && sc >= r.kktp;
+                    return `
+                      <tr class="hover:bg-teal-50/40 transition">
+                        <td class="py-3 px-3 text-center font-bold text-slate-500">${r.no}</td>
+                        <td class="py-3 px-3">
+                          <div class="font-extrabold text-slate-900">${esc(r.m.nama)}</div>
+                          <div class="text-[10px] text-slate-400">KKTP: ${r.kktp}</div>
+                        </td>
+                        <td class="py-3 px-2.5 text-center font-bold text-slate-700">${r.det.naHarianBiasa !== null ? r.det.naHarianBiasa : '-'}</td>
+                        <td class="py-3 px-2.5 text-center font-bold text-indigo-700">${r.det.naHarianGame !== null ? r.det.naHarianGame : '-'}</td>
+                        <td class="py-3 px-2.5 text-center font-bold text-amber-700">${r.det.naSts !== null ? r.det.naSts : '-'}</td>
+                        <td class="py-3 px-2.5 text-center font-bold text-teal-700">${r.det.naSas !== null ? r.det.naSas : '-'}</td>
+                        <td class="py-3 px-3 text-center">
+                          <span class="inline-block min-w-[38px] px-2.5 py-1 rounded-lg font-black text-xs ${sc === null ? 'bg-slate-100 text-slate-500' : isGood ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${sc !== null ? sc : '-'}</span>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('') : '<tr><td colspan="7" class="text-center py-8 text-xs text-slate-400">Belum ada mata pelajaran yang tercatat.</td></tr>'}
+                </tbody>
+                ${rows.length ? `
+                  <tfoot>
+                    <tr class="bg-slate-100 border-t-2 border-slate-300 text-xs font-extrabold text-slate-800">
+                      <td colspan="2" class="py-2.5 px-3 text-right">Rata-rata Kelas / Siswa</td>
+                      <td class="py-2.5 px-2.5 text-center">${avgCol(d => d.naHarianBiasa)}</td>
+                      <td class="py-2.5 px-2.5 text-center text-indigo-800">${avgCol(d => d.naHarianGame)}</td>
+                      <td class="py-2.5 px-2.5 text-center text-amber-800">${avgCol(d => d.naSts)}</td>
+                      <td class="py-2.5 px-2.5 text-center text-teal-800">${avgCol(d => d.naSas)}</td>
+                      <td class="py-2.5 px-3 text-center text-slate-900">${avgCol(d => d.finalScore)}</td>
+                    </tr>
+                  </tfoot>
+                ` : ''}
+              </table>
             </div>
           </div>
 
@@ -1612,8 +1661,6 @@
             ${eks.length ? eks.map(e => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs"><strong>${esc(e.nama)}</strong> — ${esc(e.desc || '-')}</div>`).join('') : '<p class="text-xs text-slate-400">Belum ada catatan ekstrakurikuler.</p>'}
           </div>
         `;
-
-        document.querySelectorAll('[data-nsub]').forEach(b => b.addEventListener('click', () => { activeNilaiSub = b.dataset.nsub; renderNilaiTahfidz(); }));
       }
 
       function renderTabunganKas() {
@@ -1773,46 +1820,24 @@
             ` : ''}
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
-              <h3 class="font-extrabold text-slate-900 text-sm">Rekap Kehadiran ${esc(s.panggilan || s.nama)}</h3>
-              <div class="grid grid-cols-4 gap-2 text-center">
-                <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-lg font-black text-emerald-800">${att.H}</div><div class="text-[10px] font-bold text-emerald-700">Hadir</div></div>
-                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200"><div class="text-lg font-black text-amber-800">${att.S}</div><div class="text-[10px] font-bold text-amber-700">Sakit</div></div>
-                <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200"><div class="text-lg font-black text-sky-800">${att.I}</div><div class="text-[10px] font-bold text-sky-700">Izin</div></div>
-                <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200"><div class="text-lg font-black text-rose-800">${att.A}</div><div class="text-[10px] font-bold text-rose-700">Alpa</div></div>
-              </div>
-              <div class="space-y-2 max-h-60 overflow-y-auto custom-scroll pt-1">
-                ${att.history.length ? att.history.map(h => `
-                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
-                    <div>
-                      <span class="font-bold text-slate-800">${esc(h.date)}</span>
-                      ${h.note ? `<p class="text-[11px] text-slate-500">${esc(h.note)}</p>` : ''}
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeMap[h.status] || 'bg-slate-200'}">${labelMap[h.status] || h.status}</span>
-                  </div>
-                `).join('') : '<p class="text-xs text-slate-400 text-center py-4">Belum ada riwayat absensi tercatat.</p>'}
-              </div>
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="font-extrabold text-slate-900 text-sm">Rekap Kehadiran ${esc(s.panggilan || s.nama)}</h3>
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-lg font-black text-emerald-800">${att.H}</div><div class="text-[10px] font-bold text-emerald-700">Hadir</div></div>
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200"><div class="text-lg font-black text-amber-800">${att.S}</div><div class="text-[10px] font-bold text-amber-700">Sakit</div></div>
+              <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200"><div class="text-lg font-black text-sky-800">${att.I}</div><div class="text-[10px] font-bold text-sky-700">Izin</div></div>
+              <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200"><div class="text-lg font-black text-rose-800">${att.A}</div><div class="text-[10px] font-bold text-rose-700">Alpa</div></div>
             </div>
-
-            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
-              <h3 class="font-extrabold text-slate-900 text-sm">Jadwal Pelajaran & Piket Kelas</h3>
-              <div class="space-y-2">
-                ${sched.map(sc => {
-                  const isToday = sc.hari === todayDay;
-                  const pk = piket.find(p => p.hari === sc.hari);
-                  const isMyPiket = pk && (pk.members || []).includes(s.id);
-                  return `
-                    <div class="p-3 rounded-xl border ${isToday ? 'border-teal-500 bg-teal-50/70' : 'border-slate-100 bg-slate-50'}">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="font-extrabold text-xs ${isToday ? 'text-teal-900' : 'text-slate-800'}">${esc(sc.hari)} ${isToday ? '· Hari Ini' : ''}</span>
-                        ${isMyPiket ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Jadwal Piketmu!</span>' : ''}
-                      </div>
-                      <p class="text-xs text-slate-600 mt-1">${esc(sc.mapel)}</p>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
+            <div class="space-y-2 max-h-72 overflow-y-auto custom-scroll pt-1">
+              ${att.history.length ? att.history.map(h => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                  <div>
+                    <span class="font-bold text-slate-800">${esc(h.date)}</span>
+                    ${h.note ? `<p class="text-[11px] text-slate-500">${esc(h.note)}</p>` : ''}
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeMap[h.status] || 'bg-slate-200'}">${labelMap[h.status] || h.status}</span>
+                </div>
+              `).join('') : '<p class="text-xs text-slate-400 text-center py-4">Belum ada riwayat absensi tercatat.</p>'}
             </div>
           </div>
         `;
@@ -2034,7 +2059,7 @@
       // INIT
       window.addEventListener('DOMContentLoaded', async () => {
         if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-          navigator.serviceWorker.register('./sw-siswa.js?v=4.5').then(reg => { reg.update().catch(() => {}); }).catch(() => {});
+          navigator.serviceWorker.register('./sw-siswa.js?v=4.8.3').then(reg => { reg.update().catch(() => {}); }).catch(() => {});
         }
         if (SB_CONFIGURED) {
           const demoBox = document.getElementById('quickDemoBox');
