@@ -2,15 +2,32 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>Pak Brewok — Portal Siswa & Orang Tua</title>
   <meta name="theme-color" content="#0f4c5c" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Portal Siswa" />
-  <link rel="manifest" href="./manifest-siswa.json" />
-  <link rel="icon" type="image/png" href="./icon-siswa-192.png" />
-  <link rel="apple-touch-icon" href="./icon-siswa-192.png" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-siswa-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-siswa-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-siswa.png" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-siswa-167.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-siswa-152.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon-siswa.png" />
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./ios-splash/siswa-se1.png" />
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./ios-splash/siswa-se23.png" />
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./ios-splash/siswa-xr11.png" />
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./ios-splash/siswa-x11p.png" />
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./ios-splash/siswa-xsmax.png" />
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./ios-splash/siswa-i121314.png" />
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./ios-splash/siswa-i1213pm.png" />
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./ios-splash/siswa-i14p1516.png" />
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./ios-splash/siswa-i14pm15pm.png" />
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./ios-splash/siswa-i16p.png" />
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./ios-splash/siswa-i16pm.png" />
   <script src="./config.js"></script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -51,6 +68,19 @@
       50% { transform: translateY(-4px); }
     }
     .float-slow { animation: floatSlow 3.2s ease-in-out infinite; }
+    .ios-safe-top { padding-top: env(safe-area-inset-top); }
+    .ios-safe-bottom { padding-bottom: calc(0.375rem + env(safe-area-inset-bottom)); }
+    .ios-safe-screen {
+      padding-top: max(1.5rem, env(safe-area-inset-top));
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+    body { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+    @media (min-width: 1024px) { body { padding-bottom: 2rem; } }
+    @supports (-webkit-touch-callout: none) {
+      @media (max-width: 768px) {
+        input, select, textarea { font-size: 16px !important; }
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen pb-20 lg:pb-8">
@@ -193,7 +223,7 @@
   <!-- MAIN PORTAL SHELL (HIDDEN UNTIL LOGIN) -->
   <div id="portalShell" class="hidden min-h-screen">
     <!-- TOP BAR -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200 ios-safe-top">
       <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-10 h-10 rounded-xl hero-grad text-amber-300 flex items-center justify-center font-black text-base shadow shrink-0" id="headerAvatar">A</div>
@@ -253,7 +283,7 @@
     </main>
 
     <!-- MOBILE BOTTOM NAVIGATION -->
-    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 px-1.5 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 px-1.5 pt-1.5 ios-safe-bottom shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
       <div class="grid grid-cols-6 gap-0.5 max-w-lg mx-auto">
         <button type="button" data-ptab="beranda" class="bnav-item active flex flex-col items-center gap-0.5 py-1 text-slate-500">
           <span class="bnav-dot p-1.5 rounded-xl"><i data-lucide="home" class="w-4 h-4"></i></span>
@@ -1979,7 +2009,40 @@
         }
       });
 
-      // PWA Install Prompt
+      // PWA Install Prompt (Android + All iPhone/iOS Series v4.8.4)
+      const _uaSiswa = navigator.userAgent || '';
+      const isIosDevice = /iPad|iPhone|iPod/.test(_uaSiswa) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isStandalonePwa = (window.navigator.standalone === true) || window.matchMedia('(display-mode: standalone)').matches;
+      const isInAppIosBrowser = isIosDevice && /(FBAN|FBAV|Instagram|Line\/|WhatsApp|Twitter|TikTok|MicroMessenger)/i.test(_uaSiswa);
+
+      function openIosInstallGuide() {
+        const m = document.getElementById('iosInstallModal');
+        const w = document.getElementById('iosInAppWarn');
+        if (w) w.classList.toggle('hidden', !isInAppIosBrowser);
+        if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+      }
+      function closeIosInstallGuide() {
+        const m = document.getElementById('iosInstallModal');
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+      }
+      const btnCloseIos = document.getElementById('btnCloseIosModal');
+      const btnDismissIos = document.getElementById('btnDismissIosModal');
+      const iosModalEl = document.getElementById('iosInstallModal');
+      if (btnCloseIos) btnCloseIos.addEventListener('click', closeIosInstallGuide);
+      if (btnDismissIos) btnDismissIos.addEventListener('click', closeIosInstallGuide);
+      if (iosModalEl) iosModalEl.addEventListener('click', (e) => { if (e.target === iosModalEl) closeIosInstallGuide(); });
+      const btnCopySafari = document.getElementById('btnCopyUrlSafari');
+      if (btnCopySafari) {
+        btnCopySafari.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            toast('Link tersalin! Silakan tempel dan buka di Safari.');
+          } catch (_) {
+            prompt('Salin link ini lalu buka di Safari:', window.location.href);
+          }
+        });
+      }
+
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
@@ -1989,17 +2052,33 @@
         if (b2) { b2.classList.remove('hidden'); b2.classList.add('flex'); }
       });
 
+      // Tampilkan tombol Instal otomatis di iPhone/iPad (semua seri) jika belum terinstal
+      if (isIosDevice && !isStandalonePwa) {
+        const b1 = document.getElementById('btnInstallPwaLogin');
+        const b2 = document.getElementById('btnInstallPwaHeader');
+        if (b1) {
+          b1.classList.remove('hidden');
+          b1.innerHTML = '<i data-lucide="smartphone" class="w-4 h-4"></i> Instal Portal Siswa di iPhone';
+        }
+        if (b2) { b2.classList.remove('hidden'); b2.classList.add('flex'); }
+        if (window.lucide) lucide.createIcons();
+      }
+
       async function triggerPwaInstall() {
-        if (!deferredInstallPrompt) {
-          toast('Buka menu browser (⋮) lalu pilih "Tambahkan ke Layar Utama".');
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            toast('Portal Siswa sedang diinstal ke HP Anda!');
+          }
+          deferredInstallPrompt = null;
           return;
         }
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') {
-          toast('Portal Siswa sedang diinstal ke HP Anda!');
+        if (isIosDevice) {
+          openIosInstallGuide();
+          return;
         }
-        deferredInstallPrompt = null;
+        toast('Buka menu browser (⋮) lalu pilih "Tambahkan ke Layar Utama".');
       }
       document.getElementById('btnInstallPwaLogin').addEventListener('click', triggerPwaInstall);
       document.getElementById('btnInstallPwaHeader').addEventListener('click', triggerPwaInstall);
@@ -2059,7 +2138,7 @@
       // INIT
       window.addEventListener('DOMContentLoaded', async () => {
         if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-          navigator.serviceWorker.register('./sw-siswa.js?v=4.8.3').then(reg => { reg.update().catch(() => {}); }).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=4.8.4').then(reg => { reg.update().catch(() => {}); }).catch(() => {});
         }
         if (SB_CONFIGURED) {
           const demoBox = document.getElementById('quickDemoBox');
@@ -2179,6 +2258,45 @@
   setTimeout(loadQuotePopup, 500);
 })();
 </script>
+
+
+  <!-- iOS INSTALL GUIDE MODAL (v4.8.4) -->
+  <div id="iosInstallModal" class="hidden fixed inset-0 z-[9600] bg-slate-900/65 backdrop-blur-sm items-end sm:items-center justify-center p-3.5 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="./apple-touch-icon-siswa.png" alt="Portal Siswa" class="w-11 h-11 rounded-xl shadow border border-slate-100" />
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base leading-tight">Instal di iPhone (Semua Seri)</h3>
+            <p class="text-xs text-slate-500">Portal Siswa &amp; Orang Tua</p>
+          </div>
+        </div>
+        <button type="button" id="btnCloseIosModal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-sm flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="iosInAppWarn" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-3 text-xs text-amber-900 space-y-2">
+        <p><strong>Perhatian:</strong> Anda sedang membuka lewat browser di dalam aplikasi (WhatsApp/Instagram/dll). Salin link di bawah lalu buka di <strong>Safari</strong> agar tombol <em>Tambahkan ke Layar Utama</em> muncul.</p>
+        <button type="button" id="btnCopyUrlSafari" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs">Salin Link untuk Safari</button>
+      </div>
+
+      <div class="space-y-2 text-xs text-slate-700">
+        <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="w-6 h-6 rounded-full bg-teal-700 text-white font-extrabold flex items-center justify-center shrink-0">1</span>
+          <p class="leading-relaxed">Pastikan halaman ini dibuka menggunakan <strong>Safari</strong> (atau Chrome iOS 16.4+).</p>
+        </div>
+        <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="w-6 h-6 rounded-full bg-teal-700 text-white font-extrabold flex items-center justify-center shrink-0">2</span>
+          <p class="leading-relaxed">Ketuk ikon <strong>Bagikan (Share)</strong> <span class="inline-flex align-middle px-1.5 py-0.5 rounded bg-sky-100 text-sky-700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></span> di bagian bawah Safari (atau pojok kanan atas di Chrome iOS).</p>
+        </div>
+        <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="w-6 h-6 rounded-full bg-teal-700 text-white font-extrabold flex items-center justify-center shrink-0">3</span>
+          <p class="leading-relaxed">Geser ke bawah lalu ketuk <strong>"Tambahkan ke Layar Utama"</strong> (<em>Add to Home Screen</em>) <strong>＋</strong>, lalu ketuk <strong>Tambah</strong>.</p>
+        </div>
+      </div>
+
+      <button type="button" id="btnDismissIosModal" class="w-full py-2.5 rounded-xl hero-grad text-white font-extrabold text-xs shadow">Mengerti</button>
+    </div>
+  </div>
 
 </body>
 </html>

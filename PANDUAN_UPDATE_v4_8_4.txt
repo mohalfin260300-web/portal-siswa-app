@@ -1,0 +1,21 @@
+PANDUAN UPDATE v4.8.4 — DUKUNGAN INSTALASI iPHONE (SEMUA SERI iOS)
+===================================================================
+
+Pembaruan v4.8.4 (tidak perlu perubahan database/SQL baru jika v4.8.3 sudah aktif):
+- Dukungan instalasi PWA penuh untuk SEMUA seri iPhone (iPhone SE, 8, X, XR, 11, 12, 13, 14, 15, 16, 17 & iPad):
+  1. Tombol "Instal di iPhone" kini otomatis muncul di iPhone/iPad (sebelumnya hanya muncul di Android) dengan modal panduan visual 3 langkah + deteksi otomatis browser dalam aplikasi (WhatsApp/Instagram) + tombol Salin Link untuk Safari.
+  2. Ikon Home Screen khusus iOS (apple-touch-icon 180x180, 167x167, 152x152) berlatar solid tanpa sudut hitam.
+  3. Layar pembuka (iOS Splash Screen) untuk seluruh resolusi layar iPhone (dari iPhone SE hingga Pro Max).
+  4. Penyesuaian Safe Area (viewport-fit=cover, Notch, Dynamic Island, dan Home Indicator) serta pencegahan auto-zoom input di Safari iOS.
+
+CARA DEPLOY (2 PAKET ZIP TERPISAH, TANPA config.js):
+1. `pak_brewok_all_in_one_v4_8_4.zip` -> Ekstrak dan unggah ke repo `gurukelas-app` (termasuk folder `ios-splash/`).
+2. `portal_siswa_standalone_v4_8_4.zip` -> Ekstrak dan unggah ke repo `portal-siswa-app` (termasuk folder `ios-splash/`).
+   File sudah langsung bernama `index.html`, `sw.js`, `manifest.json`.
+3. Setelah Vercel selesai deploy, lakukan Hard Refresh (`Ctrl + Shift + R` di PC, atau tutup & buka ulang Safari di iPhone).
+
+CARA INSTAL DI iPHONE (SEMUA SERI):
+1. Buka link aplikasi di Safari iPhone (jika link diklik dari WhatsApp, pilih ikon Safari di pojok kanan bawah atau salin link lalu buka di Safari).
+2. Ketuk tombol "Instal di iPhone" atau langsung ketuk ikon Bagikan (kotak dengan panah ke atas) di bagian bawah Safari.
+3. Geser ke bawah -> pilih "Tambahkan ke Layar Utama" (Add to Home Screen) -> ketuk "Tambah" (Add).
+4. Ikon aplikasi langsung muncul di Layar Utama iPhone dan terbuka layar penuh seperti aplikasi asli.

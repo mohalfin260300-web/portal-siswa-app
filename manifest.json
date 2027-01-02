@@ -1,26 +1,44 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "Portal Siswa & Orang Tua — Pak Brewok",
   "short_name": "Portal Siswa",
-  "description": "Portal belajar interaktif, game latihan, nilai harian, tahfidz, dan absensi siswa.",
-  "start_url": "/",
-  "scope": "/",
+  "description": "Aplikasi Portal Siswa & Wali Murid terintegrasi Pak Brewok Teacher Super Apps: Nilai, Tabungan, Absensi, Jadwal, Arena Belajar, Pengumuman & Surat PDF, serta Izin Online.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f0fdfa",
-  "theme_color": "#0f766e",
+  "orientation": "portrait-primary",
+  "background_color": "#f0f7f8",
+  "theme_color": "#0f4c5c",
   "icons": [
+    {
+      "src": "./apple-touch-icon-siswa.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "./icon-siswa-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-siswa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "./icon-siswa-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-siswa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
